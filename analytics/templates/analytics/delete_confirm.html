@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de la suppression </title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h2>Êtes-vous sûr de vouloir supprimer la transaction?</h2>
+
+<section>
+    <form method="post">
+        {% csrf_token %} 
+        <button type="submit">Confirmer</button>
+    </form>
+    <form><button><a href="{% url 'expense_list' %}">Annuler</a></button></form>
+</section>  
+</body>
+</html>

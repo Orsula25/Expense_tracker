@@ -1,0 +1,36 @@
+{% load static %}
+<!-- base.html -->
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Gestion Financière</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+
+<body>
+    <header> 
+
+        <div class="topnav">
+            <a class="active" href="{% url 'home' %}">Home</a>
+            <a href="{% url 'expense_list' %}">Gérer les transactions</a>
+            <a href="{% url 'add_expense' %}">Ajouter une transaction</a>
+        </div>
+    </header>
+    <h1>{% block h1 %}Bienvenue dans votre gestionnaire de dépenses et de revenus{% endblock %}</h1>
+
+    <!-- Contenu principal -->
+    <div class="content">
+        {% block content %}
+            
+        {% endblock %}
+    </div>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>&copy; 2024 Gestionnaire financier</p>
+    </footer>
+
+</body>
+</html>

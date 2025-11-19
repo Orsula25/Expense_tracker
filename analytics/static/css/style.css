@@ -1,0 +1,614 @@
+/* Reset global */
+* {
+    margin: 60;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Style général pour le corps de la page */
+body {
+    font-family: Arial, sans-serif;
+    background-image: url(../css/background.png);
+    color: rgb(58, 71, 82);
+    background-size: cover;
+    background-position: center;  
+    background-repeat: no-repeat;  
+    height: 100vh;  
+    margin: 0;
+    
+    
+}
+
+
+
+/* Conteneur principal centré */
+.main-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Style du tableau des transactions */
+ 
+table {
+    
+    max-width: 1200px;       
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    margin: 0 auto;
+    margin-bottom: 60px;
+    background-color: white;
+   
+}
+
+table th {
+    
+    color: white;
+    padding: 10px;
+    text-align: left;
+    font-weight: bold;
+    text-align: center;
+}
+
+table td {
+    padding: 8px;
+    border: 1px solid white;
+}
+
+a {
+    color: rgb(58, 71, 82);
+    text-decoration: none;
+
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+
+.fin-details {
+    display: flex;        /* Utilisation de Flexbox pour aligner les enfants côte à côte */
+    gap: 30px;            /* Espace de 30px entre les deux sections */
+    flex-wrap: wrap;      /* Permet aux éléments de se replier sur la ligne suivante s'il n'y a pas assez d'espace */
+}
+.financial-summary, .monthly-summary {
+    width: 800px;
+    padding: 20px;
+    margin-top: 60px;
+    background-color: white;
+    border: 1px solid rgb(71, 106, 134);
+    border-radius: 8px;
+    margin: 0 auto;
+    text-align: center;
+    margin-bottom: 60px;
+    box-sizing: border-box; /* Inclut le padding et la bordure dans la largeur totale */
+    max-width: 48%;       /* Limite la largeur maximale à 48% pour qu'elles tiennent côte à côte */
+    overflow: hidden;     
+
+}
+.financial-summary h2, .monthly-summary h2 {
+    margin-top: 0;
+}
+
+
+.financial-summary table  {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+.financial-summary th, .financial-summary td {
+    padding: 8px;
+    text-align: left;
+}
+
+.financial-summary .table-cell, .financial-summary .table-header {
+    padding: 10px; /* Ajouter du padding pour espacer les éléments */
+} 
+
+.financial-summary th {
+    background-color: rgb(71, 106, 134);
+    color: white;
+}
+
+
+/* Style du lien pour ajouter une transaction */
+.add-transaction-link-container {
+    text-align: center;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+.add-transaction-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: rgb(71, 106, 134);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    border: 1px solid rgb(71, 106, 134);
+
+}
+
+.add-transaction-link:hover {
+    background-color: white;
+    color:rgb(71, 106, 134);
+    border: 1px solidrgb(71, 106, 134);
+}
+/* Style général du formulaire */
+form {
+    max-width: 600px;
+    margin: 30px auto;
+    background-color:white;
+    padding: 30px;
+    border: 1px solid white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+    color:rgb(71, 106, 134);
+}
+
+/* Titre du formulaire, centré */
+form h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: rgb(71, 106, 134);
+}
+
+/* Conteneur de chaque ligne du formulaire */
+form p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* Style des labels (titres des champs) */
+form label {
+    width: 40%; /* Largeur des labels */
+    text-align: right;
+    padding-right: 10px;
+    font-weight: bold;
+    color: rgb(71, 106, 134)a;
+}
+
+/* Style des champs d'entrée */
+form input[type="text"],
+form input[type="number"],
+form input[type="date"],
+form select,
+form textarea {
+    width: 55%; /* Largeur des champs */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    color: rgb(71, 106, 134)3;
+}
+
+/* Effet au focus pour les champs */
+form input[type="text"]:focus,
+form input[type="number"]:focus,
+form input[type="date"]:focus,
+form select:focus,
+form textarea:focus {
+    border-color:rgb(71, 106, 134);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.2);
+    outline: none;
+}
+
+/* Style du textarea */
+form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Style du bouton */
+form button {
+    width: 100%;
+    background-color: rgb(71, 106, 134);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+/* Effet de survol sur le bouton */
+form button:hover {
+    background-color: rgb(49, 68, 83);
+}
+
+/* Texte d'information ou de copyright en bas */
+form .footer-text {
+    text-align: center;
+    font-size: 14px;
+    color: #999999;
+    margin-top: 20px;
+}
+
+
+/* Style du tableau mensuel */
+.monthly-summary table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* En-têtes du tableau */
+.monthly-summary th {
+    background-color: rgb(71, 106, 134); /* Couleur de fond cohérente avec les autres tableaux */
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Cellules du tableau */
+.monthly-summary td {
+    padding: 8px;
+    border: 1px solid rgb(226, 206, 206); /* Bordure fine pour une séparation subtile */
+    text-align: center;
+}
+
+/* Espacement entre les lignes du tableau */
+.monthly-summary tr:nth-child(even) {
+    background-color: rgb(240, 240, 240); /* Gris clair pour les lignes paires */
+}
+
+/* Style du tableau quand il est vide */
+.monthly-summary td[colspan="4"] {
+    text-align: center;
+    color: rgb(71, 106, 134); /* Couleur de texte pour les messages d'absence de données */
+}
+
+/* Ajout de marge entre les sections si nécessaire */
+.monthly-summary .table-cell, .monthly-summary .table-header {
+    padding: 10px;
+}
+
+/* En-tête */
+header { 
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1, body h1 {
+    font-size: 2.5em;
+    margin-bottom: 0.5em;
+}
+
+header p {
+    font-size: 1.2em;
+    margin-top: 0;
+}
+
+/* Section des transactions récentes */
+.recent-transactions {
+    padding: 20px;
+    margin: 30px auto;
+    background-color: #fff;
+    border-radius: 8px;
+    max-width: 1020px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recent-transactions h2 {
+    font-size: 1.8em;
+    color:rgb(71, 106, 134);
+    margin-bottom: 1em;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid white;
+}
+
+table th {
+    background-color: rgb(99, 134, 153);
+    font-weight: bold;
+}
+
+table tr:nth-child(even) {
+    background-color: white;
+}
+
+table td {
+    font-size: 1em;
+}
+
+table td[colspan="6"] {
+    text-align: center;
+    font-style: italic;
+    color: #777;
+}
+
+/* Liens de navigation */
+.navigation-links {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.navigation-links a {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 30px;
+    background-color: rgb(71, 106, 134);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
+
+.navigation-links a:hover {
+    background-color:   rgb(59, 105, 95);
+}
+
+/* Design des boutons */
+
+.button {
+    display: inline-block;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    text-align: center;
+    border-radius: 5px;
+    background-color: rgb(71, 106, 134);
+    color: white;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: background-color 0.3s ease;
+}
+
+
+.button:hover {
+    background-color: rgb(36, 52, 65);
+}
+
+/* Responsivité */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+
+    .recent-transactions {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    .navigation-links a {
+        font-size: 1em;
+        padding: 10px 25px;
+    }
+
+    table th, table td {
+        padding: 10px;
+    }
+}
+
+/* Styles pour le graphique en camembert */
+
+   /* Styles pour le titre principal */
+h1 {
+    font-size: 2em;
+    color:rgb(5, 50, 76);
+    margin-bottom: 0.5em;
+    font-weight: 600;
+    text-align: center;
+    
+}
+
+/* Styles pour le texte de paragraphe */
+p {
+    font-size: 1.1em;
+    color: rgb(5, 50, 76);
+    margin: 0.5em 0;
+    text-align: center;
+   
+}
+
+/* Styles pour le texte en gras dans le paragraphe */
+p strong {
+    color: #072941;
+    font-weight: 500;
+}
+
+/* Styles pour le titre secondaire */
+h2 {
+    font-size: 1.6em;
+    color: rgb(53, 65, 99);
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Styles généraux pour le conteneur principal */
+.container {
+    display: flex; /* Utilisation de flexbox pour la disposition horizontale */
+    justify-content: space-between; /* Espace égal entre les deux sections */
+    align-items: flex-start; /* Aligne tout le contenu en haut */
+    gap: 20px; /* Espace entre les deux sections */
+    flex-wrap: wrap; /* Permet aux éléments de revenir à la ligne sur les petits écrans */
+    width: 100%; /* Le conteneur occupe toute la largeur de l'écran */
+}
+
+/* Styles pour la section droite (texte avec fond) */
+.text-right {
+    text-align: right; /* Texte aligné à droite */
+    background-color: #f0f0f0; /* Fond gris clair */
+    padding: 20px; /* Espacement interne */
+    border-radius: 8px; /* Coins arrondis */
+    width: 48%; /* Limite la largeur de cette section à 48% de l'écran */
+    box-sizing: border-box; /* Inclut le padding dans la largeur */
+    margin-left: 20px;
+
+}
+
+/* Styles pour la section gauche (image et titre) */
+.text-left {
+    text-align: left; /* Texte aligné à gauche */
+    width: 48%; /* Limite la largeur de cette section à 48% de l'écran */
+    box-sizing: border-box; /* Inclut le padding dans la largeur */
+    display: flex;
+    flex-direction: column; /* Aligne le contenu verticalement */
+    justify-content: flex-start; /* Aligne le contenu en haut */
+    
+}
+
+/* Styles pour les images */
+img {
+    width: 110%; /* L'image prend toute la largeur de son conteneur */
+    max-width: 700px; /* Limite la largeur maximale de l'image */
+    height: auto; /* Garde le ratio de l'image */
+    display: block;
+    margin-top: 20px;
+
+    
+
+
+}
+
+
+* Styles de base pour le header et la barre de navigation */
+header {
+    width: 100%;
+    position: fixed; /* La barre de navigation est fixe en haut */
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Pour être au-dessus du contenu */
+    padding: 10px 0;
+    display: flex;
+    justify-content: center; /* Centrer le contenu horizontalement */
+}
+
+/* Définition des variables de couleurs */
+:root {
+    --color-primary: #4A90E2; /* Couleur principale (bleu) */
+    --color-hover: #ddd; /* Couleur au survol */
+   
+    --color-text: white; /* Couleur du texte */
+    --color-text-hover: rgb(61, 82, 94); /* Couleur du texte au survol */
+}
+
+/* Styles pour les liens */
+.topnav a {
+    color: var(--color-text); /* Couleur du texte */
+    text-align: center; /* Centrer le texte dans chaque lien */
+    padding: 14px 16px; /* Espacement autour du texte */
+    text-decoration: none; /* Supprimer la sous-ligne par défaut */
+    font-size: 16px; /* Taille de police des liens */
+    font-weight: 600; /* Mettre les liens en gras */
+    border-radius: 4px; /* Arrondi léger des coins */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease; /* Animation fluide */
+}
+
+/* Changer la couleur de fond des liens au survol */
+.topnav a:hover {
+    background-color: var(--color-hover); /* Couleur de fond claire au survol */
+    color: var(--color-text-hover); /* Changer la couleur du texte au survol */
+    transform: scale(1.05); /* Légère animation pour agrandir au survol */
+}
+
+/* Actif - lien actuel */
+.topnav a.active {
+    background-color: var(--color-active); /* Couleur de fond pour le lien actif */
+    color: var(--color-text); /* Texte blanc pour l'élément actif */
+}
+
+/* Bonus: Contraste accru pour les liens inactifs en fonction du fond */
+.topnav a:not(.active) {
+    opacity: 0.8; /* Réduire légèrement l'opacité pour les liens non actifs */
+}
+
+.topnav a:not(.active):hover {
+    opacity: 1; /* Réinitialiser l'opacité au survol */
+
+}
+/* Adaptation sur les petits écrans */
+@media (max-width: 500px) {
+    .container {
+        flex-direction: column; /* Les éléments sont affichés en colonne sur les petits écrans */
+        align-items: center; /* Centre les sections horizontalement */
+    }
+
+    .text-right, .text-left {
+        width: 50%; /* Prend plus de largeur sur les petits écrans */
+    }
+
+    /* Éviter les marges sur les petits écrans */
+    .text-right, .text-left {
+        margin: 0;
+    }
+}
+.scrollable-table-container {
+    width: 60%;
+    max-height: 300px;  /* Set a fixed height for the scrollable body */
+    overflow-y: auto;   /* Enable vertical scrolling */
+    border: 1px solid #ccc;
+    border-top: none;   /* Optional: to remove top border for better styling */
+    margin-left: 400px;
+}
+
+/* Table header styling */
+th {
+    background-color: #f4f4f4;
+    padding: 10px;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    z-index: 1;  /* Ensure it stays above the rows */
+    border-bottom: 2px solid #ccc;  /* Optional, border below the header */
+}
+
+/* Table row and data styling */
+td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Optional: Style the delete link */
+a {
+    color: red;
+    text-decoration: none;
+}
+ .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .pagination a {
+            padding: 5px 10px;
+            margin: 0 10px;
+            border: 1px solid rgb(71, 106, 134); /* Border color */
+            text-decoration: none;
+            color: white; /* Text color */
+            background-color: rgb(71, 106, 134); /* Blue background */
+            border-radius: 5px; /* Rounded corners */
+        }
+
+        .pagination a:hover {
+            background-color: #f4f4f4;
+        }
+
+        .pagination .current-page {
+            font-weight: bold;
+            background-color: #f4f4f4;
+        }
+

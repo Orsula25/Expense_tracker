@@ -1,0 +1,82 @@
+{% extends 'analytics/base.html' %}
+{% load static %}
+<h1>{% block h1 %}Gestion des Transactions Financières{% endblock %}</h1>
+{% block content %}
+
+<h2>Liste des transactions</h2>
+
+<!-- Tableau des transactions -->
+<table>
+  <thead>
+    <tr class="list-header">
+      <th>Titre</th>
+      <th>Montant</th>
+      <th>Date</th>
+      <th>Catégorie</th>
+      <th>Type de transaction</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% if page_obj %}
+    {% for expense in page_obj %}
+    <tr>
+      <td>{{ expense.titre }}</td>
+      <td>{{ expense.montant }}€</td>
+      <td>{{ expense.date }}</td>
+      <td>{{ expense.get_catégorie_display }}</td>
+      <td>{{ expense.get_type_de_transaction_display }}</td>
+      <td>{{ expense.description }}</td>
+      <td>
+        <a href="{% url 'delete_expense' expense.id %}">Supprimer</a>
+      </td>
+    </tr>
+    {% endfor %}
+    {% else %}
+    <tr class="empty-message">
+      <td colspan="7">Aucune transaction trouvée.</td>
+    </tr>
+    {% endif %}
+  </tbody>
+</table>
+
+<!-- Pagination controls -->
+<div class="pagination">
+  {% if page_obj.has_previous %}
+  <a href="?page=1">&laquo; Première</a>
+  <a href="?page={{ page_obj.previous_page_number }}">Précédente</a>
+  {% endif %}
+
+  <span>Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
+
+  {% if page_obj.has_next %}
+  <a href="?page={{ page_obj.next_page_number }}">Suivante</a>
+  <a href="?page={{ page_obj.paginator.num_pages }}">Dernière &raquo;</a>
+  {% endif %}
+</div>
+
+
+
+<!-- Lien pour ajouter une nouvelle transaction -->
+<div class="add-transaction-link-container">
+  <a href="{% url 'add_expense' %}" class="add-transaction-link">Ajouter une nouvelle transaction</a>
+</div>
+
+</span>
+</div>
+
+
+  <div class="monthly-summary">
+    <h2>Situation Mensuelle</h2>
+    <img src="data:image/png;base64,{{ graph_img }}" alt="Graphique des Revenus et Dépenses">
+
+
+
+
+  </div>
+</div>
+
+
+
+{% endblock %}

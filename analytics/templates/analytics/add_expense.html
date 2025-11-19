@@ -1,0 +1,26 @@
+{% extends 'analytics/base.html' %}
+{% load static %}
+<h1>{% block h1 %} Ajouter une dépense ou un revenu {% endblock %}</h1>
+{% block content %}
+
+
+<form method='post'>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+
+</form>
+<form method="POST" enctype="multipart/form-data" action="{% url 'upload_csv' %}">
+    {% csrf_token %}
+    <label for="csv_file">Télécharger un fichier CSV</label>
+    <input type="file" name="csv_file" id="csv_file" accept=".csv" required>
+    <button type="submit">Importer</button>
+</form>
+{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
